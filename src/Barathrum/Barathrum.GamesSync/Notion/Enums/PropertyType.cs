@@ -1,28 +1,27 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum PropertyType
 {
-    internal enum PropertyType
-    {
-        checkbox,
-        created_by,
-        created_time,
-        date,
-        email,
-        files,
-        formula,
-        last_edited_by,
-        last_edited_time,
-        multi_select,
-        number,
-        people,
-        phone_number,
-        relation,
-        rich_text,
-        rollup,
-        select,
-        status,
-        title,
-        url,
-        unique_id,
-        verification
-    }
+    Checkbox,
+    CreatedBy,
+    CreatedTime,
+    Date,
+    Email,
+    Files,
+    Formula,
+    LastEditedBy,
+    LastEditedTime,
+    MultiSelect,
+    Number,
+    People,
+    PhoneNumber,
+    Relation,
+    RichText,
+    Rollup,
+    Select,
+    Status,
+    Title,
+    Url,
+    UniqueId,
+    Verification
 }

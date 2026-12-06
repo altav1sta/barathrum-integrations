@@ -1,11 +1,10 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Rollup
 {
-    internal class Rollup
-    {
-        public required string function { get; init; }
-        public required string relation_property_id { get; init; }
-        public required string relation_property_name { get; init; }
-        public required string rollup_property_id { get; init; }
-        public required string rollup_property_name { get; init; }
-    }
+    public required string Function { get; init; }
+    public required string RelationPropertyId { get; init; }
+    public required string RelationPropertyName { get; init; }
+    public required string RollupPropertyId { get; init; }
+    public required string RollupPropertyName { get; init; }
 }

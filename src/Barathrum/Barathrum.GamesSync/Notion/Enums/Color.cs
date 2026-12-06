@@ -1,25 +1,24 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum Color
 {
-    internal enum Color
-    {
-        blue,
-        blue_background,
-        brown,
-        brown_background,
-        @default,
-        gray,
-        gray_background,
-        green,
-        green_background,
-        orange,
-        orange_background,
-        pink,
-        pink_background,
-        purple,
-        purple_background,
-        red,
-        red_background,
-        yellow,
-        yellow_background
-    }
+    Blue,
+    BlueBackground,
+    Brown,
+    BrownBackground,
+    Default,
+    Gray,
+    GrayBackground,
+    Green,
+    GreenBackground,
+    Orange,
+    OrangeBackground,
+    Pink,
+    PinkBackground,
+    Purple,
+    PurpleBackground,
+    Red,
+    RedBackground,
+    Yellow,
+    YellowBackground
 }

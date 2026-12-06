@@ -1,11 +1,10 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum RollupObjectType
 {
-    internal enum RollupObjectType
-    {
-        array,
-        date,
-        incomplete,
-        number,
-        unsupported
-    }
+    Array,
+    Date,
+    Incomplete,
+    Number,
+    Unsupported
 }

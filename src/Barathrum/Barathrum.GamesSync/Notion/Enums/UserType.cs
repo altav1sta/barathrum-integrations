@@ -1,8 +1,7 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum UserType
 {
-    internal enum UserType
-    {
-        person,
-        bot
-    }
+    Person,
+    Bot
 }

@@ -1,9 +1,8 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum FileObjectType
 {
-    internal enum FileObjectType
-    {
-        file,
-        external,
-        emoji
-    }
+    File,
+    External,
+    Emoji
 }

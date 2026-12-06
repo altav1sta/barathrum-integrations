@@ -1,20 +1,19 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Page
 {
-    internal class Page
-    {
-        public string? @object { get; init; }
-        public string? id { get; init; }
-        public DateTime? created_time { get; init; }
-        public User? created_by { get; init; }
-        public DateTime? last_edited_time { get; init; }
-        public User? last_edited_by { get; init; }
-        public bool? archived { get; init; }
-        public bool? in_trash { get; init; }
-        public FileObject? icon { get; init; }
-        public FileObject? cover { get; init; }
-        public Dictionary<string, PageProperty>? properties { get; init; }
-        public ParentObject? parent { get; init; }
-        public string? url { get; init; }
-        public string? @string { get; init; }
-    }
+    public string? Object { get; init; }
+    public string? Id { get; init; }
+    public DateTime? CreatedTime { get; init; }
+    public User? CreatedBy { get; init; }
+    public DateTime? LastEditedTime { get; init; }
+    public User? LastEditedBy { get; init; }
+    public bool? Archived { get; init; }
+    public bool? InTrash { get; init; }
+    public FileObject? Icon { get; init; }
+    public FileObject? Cover { get; init; }
+    public Dictionary<string, PageProperty>? Properties { get; init; }
+    public ParentObject? Parent { get; init; }
+    public string? Url { get; init; }
+    public string? String { get; init; }
 }

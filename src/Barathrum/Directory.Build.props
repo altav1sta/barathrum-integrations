@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Enforce .editorconfig code-style rules during 'dotnet build' -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!-- Enable built-in .NET code quality analyzers -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+  </PropertyGroup>
+</Project>

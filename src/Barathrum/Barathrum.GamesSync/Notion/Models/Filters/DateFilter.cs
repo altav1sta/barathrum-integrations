@@ -1,20 +1,24 @@
-﻿namespace Barathrum.GamesSync.Notion.Models.Filters
+﻿using System.Text.Json.Serialization;
+
+namespace Barathrum.GamesSync.Notion.Models.Filters;
+
+internal sealed record DateFilter
 {
-    internal class DateFilter
-    {
-        public DateTime? after { get; init; }
-        public DateTime? before { get; init; }
-        public DateTime? equals { get; init; }
-        public bool? is_empty { get; init; }
-        public bool? is_not_empty { get; init; }
-        public object? next_month { get; init; }
-        public object? next_week { get; init; }
-        public object? next_year { get; init; }
-        public DateTime? on_or_after { get; init; }
-        public DateTime? on_or_before { get; init; }
-        public object? past_month { get; init; }
-        public object? past_week { get; init; }
-        public object? past_year { get; init; }
-        public object? this_week { get; init; }
-    }
+    public DateTime? After { get; init; }
+    public DateTime? Before { get; init; }
+
+    [JsonPropertyName("equals")]
+    public DateTime? EqualTo { get; init; }
+
+    public bool? IsEmpty { get; init; }
+    public bool? IsNotEmpty { get; init; }
+    public object? NextMonth { get; init; }
+    public object? NextWeek { get; init; }
+    public object? NextYear { get; init; }
+    public DateTime? OnOrAfter { get; init; }
+    public DateTime? OnOrBefore { get; init; }
+    public object? PastMonth { get; init; }
+    public object? PastWeek { get; init; }
+    public object? PastYear { get; init; }
+    public object? ThisWeek { get; init; }
 }

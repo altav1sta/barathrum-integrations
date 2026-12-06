@@ -1,9 +1,8 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum RichTextObjectType
 {
-    internal enum RichTextObjectType
-    {
-        Text,
-        Mention,
-        Equation
-    }
+    Text,
+    Mention,
+    Equation
 }

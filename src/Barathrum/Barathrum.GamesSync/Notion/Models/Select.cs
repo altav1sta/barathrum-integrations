@@ -1,7 +1,6 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Select
 {
-    internal class Select
-    {
-        public required SelectOption[] options { get; init; }
-    }
+    public required SelectOption[] Options { get; init; }
 }

@@ -1,9 +1,8 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Relation
 {
-    internal class Relation
-    {
-        public required Guid database_id { get; init; }
-        public required string synced_property_id { get; init; }
-        public required string synced_property_name { get; init; }
-    }
+    public required Guid DatabaseId { get; init; }
+    public required string SyncedPropertyId { get; init; }
+    public required string SyncedPropertyName { get; init; }
 }

@@ -1,10 +1,9 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum ParentObjectType
 {
-    internal enum ParentObjectType
-    {
-        database_id,
-        page_id,
-        workspace,
-        block_id
-    }
+    DatabaseId,
+    PageId,
+    Workspace,
+    BlockId
 }

@@ -1,7 +1,6 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record ExternalFile
 {
-    internal class ExternalFile
-    {
-        public required string url { get; init; }
-    }
+    public required string Url { get; init; }
 }

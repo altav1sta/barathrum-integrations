@@ -1,105 +1,116 @@
-﻿using Barathrum.GamesSync.Notion.Enums;
-using Barathrum.GamesSync.Notion.Models;
-using Barathrum.GamesSync.Notion.Models.Blocks;
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Web;
+using Barathrum.GamesSync.Notion.Enums;
+using Barathrum.GamesSync.Notion.Models;
+using Barathrum.GamesSync.Notion.Models.Blocks;
 
-namespace Barathrum.GamesSync.Notion
+namespace Barathrum.GamesSync.Notion;
+
+internal sealed class NotionClient(HttpClient httpClient)
 {
-    internal class NotionClient(HttpClient httpClient)
+    private readonly JsonSerializerOptions _jsonOptions = new()
     {
-        private readonly HttpClient httpClient = httpClient;
+        PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower) },
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        WriteIndented = true
+    };
 
-        public readonly JsonSerializerOptions JsonOptions = new()
+
+    public async Task<ObjectList<Block>> AppendBlockChildren<T>(string blockId, T[] children, string? after = null)
+    {
+        var url = $"v1/blocks/{blockId}/children";
+
+        var response = await httpClient.PatchAsJsonAsync(url, new { children, after }, _jsonOptions);
+        var result = await response.GetFromResponse<ObjectList<Block>>(_jsonOptions);
+
+        return result;
+    }
+
+    public Task<Page> CreatePage(Guid databaseId, Dictionary<string, PageProperty> properties, FileObject? cover = null)
+    {
+        return CreatePage<object>(databaseId, properties, null, cover);
+    }
+
+    private async Task<Page> CreatePage<T>(
+        Guid databaseId,
+        Dictionary<string, PageProperty> properties,
+        T[]? children,
+        FileObject? cover = null)
+    {
+        const string url = "v1/pages";
+
+        var parent = new ParentObject
         {
-            Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
-            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-            WriteIndented = true
+            Type = ParentObjectType.DatabaseId,
+            DatabaseId = databaseId
         };
 
+        var response = await httpClient.PostAsJsonAsync(url, new { parent, properties, children, cover }, _jsonOptions);
+        var result = await response.GetFromResponse<Page>(_jsonOptions);
 
-        public async Task<ObjectList<Block>> AppendBlockChildren<T>(string blockId, T[] children, string? after = null)
+        return result;
+    }
+
+    public async Task DeletePage(string pageId)
+    {
+        var url = $"v1/pages/{pageId}";
+
+        var response = await httpClient.PatchAsJsonAsync(url, new { in_trash = true }, _jsonOptions);
+        _ = await response.GetFromResponse<Page>(_jsonOptions);
+    }
+
+    public async Task<Database> GetDatabase(Guid databaseId)
+    {
+        var response = await httpClient.GetAsync($"v1/databases/{databaseId}");
+        var result = await response.GetFromResponse<Database>(_jsonOptions);
+
+        return result;
+    }
+
+    public async Task<Page[]> QueryDatabase(
+        Guid databaseId,
+        string[]? filterProperties = null,
+        FilterObject? filter = null,
+        SortObject[]? sorts = null)
+    {
+        var url = $"v1/databases/{databaseId}/query/";
+
+        if (filterProperties is not null)
         {
-            var url = $"v1/blocks/{blockId}/children";
+            var query = HttpUtility.ParseQueryString("");
 
-            var response = await httpClient.PatchAsJsonAsync(url, new { children, after }, JsonOptions);
-            var result = await response.GetFromResponse<ObjectList<Block>>(JsonOptions);
-
-            return result;
-        }
-
-        public Task<Page> CreatePage(Guid databaseId, Dictionary<string, PageProperty> properties, FileObject? cover = null)
-        {
-            return CreatePage<object>(databaseId, properties, null, cover);
-        }
-
-        public async Task<Page> CreatePage<T>(Guid databaseId, Dictionary<string, PageProperty> properties, T[]? children, FileObject? cover = null)
-        {
-            const string url = "v1/pages";
-
-            var parent = new ParentObject
+            foreach (var property in filterProperties.DefaultIfEmpty(""))
             {
-                type = ParentObjectType.database_id,
-                database_id = databaseId
-            };
-
-            var response = await httpClient.PostAsJsonAsync(url, new { parent, properties, children, cover }, JsonOptions);
-            var result = await response.GetFromResponse<Page>(JsonOptions);
-
-            return result;
-        }
-
-        public async Task<Page> DeletePage(string pageId)
-        {
-            var url = $"v1/pages/{pageId}";
-
-            var response = await httpClient.PatchAsJsonAsync(url, new { in_trash = true }, JsonOptions);
-            var result = await response.GetFromResponse<Page>(JsonOptions);
-
-            return result;
-        }
-
-        public async Task<Database> GetDatabase(Guid databaseId)
-        {
-            const string urlFormat = "v1/databases/{0}";
-
-            var response = await httpClient.GetAsync(string.Format(urlFormat, databaseId));
-            var result = await response.GetFromResponse<Database>(JsonOptions);
-
-            return result;
-        }
-
-        public async Task<Page[]> QueryDatabase(Guid databaseId, string[]? filterProperties = null, FilterObject? filter = null, SortObject[]? sorts = null)
-        {
-            const string urlFormat = "v1/databases/{0}/query/{1}";
-
-            var queryParams = filterProperties == null
-                ? ""
-                : $"?filter_properties={string.Join("&filter_properties=", filterProperties)}";
-
-            var result = new List<Page>();
-            var startCursor = (string?) null;
-
-            while (true)
-            {
-                var response = await httpClient.PostAsJsonAsync(
-                    string.Format(urlFormat, databaseId, queryParams), 
-                    new { filter, sorts, start_cursor = startCursor }, 
-                    JsonOptions);
-
-                var partialResult = await response.GetFromResponse<ObjectList<Page>>(JsonOptions);
-
-                result.AddRange(partialResult.results!);
-                startCursor = partialResult.next_cursor;
-
-                if (partialResult.has_more == false)
-                {
-                    break;
-                }
+                query.Add("filter_properties", property);
             }
 
-            return [.. result];
+            url = $"{url}?{query}";
         }
+
+        var result = new List<Page>();
+        string? startCursor = null;
+
+        while (true)
+        {
+            var response = await httpClient.PostAsJsonAsync(
+                url,
+                new { filter, sorts, start_cursor = startCursor },
+                _jsonOptions);
+
+            var partialResult = await response.GetFromResponse<ObjectList<Page>>(_jsonOptions);
+
+            result.AddRange(partialResult.Results!);
+            startCursor = partialResult.NextCursor;
+
+            if (partialResult.HasMore == false)
+            {
+                break;
+            }
+        }
+
+        return [.. result];
     }
 }

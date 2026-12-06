@@ -1,8 +1,11 @@
-﻿namespace Barathrum.GamesSync.Notion.Models.Filters
+﻿using System.Text.Json.Serialization;
+
+namespace Barathrum.GamesSync.Notion.Models.Filters;
+
+internal sealed record CheckboxFilter
 {
-    internal class CheckboxFilter
-    {
-        public bool? equals { get; init; }
-        public bool? does_not_equal { get; init; }
-    }
+    [JsonPropertyName("equals")]
+    public bool? EqualTo { get; init; }
+
+    public bool? DoesNotEqual { get; init; }
 }

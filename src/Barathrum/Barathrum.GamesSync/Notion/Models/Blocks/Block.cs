@@ -1,10 +1,9 @@
-﻿namespace Barathrum.GamesSync.Notion.Models.Blocks
+﻿namespace Barathrum.GamesSync.Notion.Models.Blocks;
+
+internal sealed record Block
 {
-    internal class Block
-    {
-        public required string @object { get; init; }
-        public required string id { get; init; }
-        public ParentObject? parent { get; init; }
-        public string? type { get; init; }
-    }
+    public required string Object { get; init; }
+    public required string Id { get; init; }
+    public ParentObject? Parent { get; init; }
+    public string? Type { get; init; }
 }

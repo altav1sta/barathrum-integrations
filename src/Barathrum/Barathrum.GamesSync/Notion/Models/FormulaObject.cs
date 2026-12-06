@@ -1,13 +1,12 @@
 ﻿using Barathrum.GamesSync.Notion.Enums;
 
-namespace Barathrum.GamesSync.Notion.Models
+namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record FormulaObject
 {
-    internal class FormulaObject
-    {
-        public required FormulaObjectType type { get; init; }
-        public bool? boolean { get; init; }
-        public DateTime? date { get; init; }
-        public int? number { get; init; }
-        public string? @string { get; init; }
-    }
+    public required FormulaObjectType Type { get; init; }
+    public bool? Boolean { get; init; }
+    public DateTime? Date { get; init; }
+    public int? Number { get; init; }
+    public string? String { get; init; }
 }

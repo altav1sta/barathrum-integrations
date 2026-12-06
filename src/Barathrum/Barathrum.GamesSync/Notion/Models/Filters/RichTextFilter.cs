@@ -1,14 +1,18 @@
-﻿namespace Barathrum.GamesSync.Notion.Models.Filters
+﻿using System.Text.Json.Serialization;
+
+namespace Barathrum.GamesSync.Notion.Models.Filters;
+
+internal sealed record RichTextFilter
 {
-    internal class RichTextFilter
-    {
-        public string? contains { get; init; }
-        public string? does_not_contain { get; init; }
-        public string? does_not_equal { get; init; }
-        public string? ends_with { get; init; }
-        public string? equals { get; init; }
-        public bool? is_empty { get; init; }
-        public bool? is_not_empty { get; init; }
-        public string? starts_with { get; init; }
-    }
+    public string? Contains { get; init; }
+    public string? DoesNotContain { get; init; }
+    public string? DoesNotEqual { get; init; }
+    public string? EndsWith { get; init; }
+
+    [JsonPropertyName("equals")]
+    public string? EqualTo { get; init; }
+
+    public bool? IsEmpty { get; init; }
+    public bool? IsNotEmpty { get; init; }
+    public string? StartsWith { get; init; }
 }

@@ -1,11 +1,10 @@
 ﻿using Barathrum.GamesSync.Notion.Enums;
 
-namespace Barathrum.GamesSync.Notion.Models
+namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record SelectOption
 {
-    internal class SelectOption
-    {
-        public string? id { get; init; }
-        public string? name { get; init; }
-        public Color? color { get; init; }
-    }
+    public string? Id { get; init; }
+    public string? Name { get; init; }
+    public Color? Color { get; init; }
 }

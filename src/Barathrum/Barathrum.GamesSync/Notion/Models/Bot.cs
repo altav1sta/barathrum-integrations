@@ -1,8 +1,7 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Bot
 {
-    internal class Bot
-    {
-        public Owner? owner { get; init; }
-        public string? workspace_name { get; init; }
-    }
+    public Owner? Owner { get; init; }
+    public string? WorkspaceName { get; init; }
 }

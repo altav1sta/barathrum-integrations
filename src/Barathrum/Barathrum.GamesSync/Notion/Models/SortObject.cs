@@ -1,9 +1,8 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record SortObject
 {
-    internal class SortObject
-    {
-        public string? property { get; init; }
-        public string? timestamp { get; init; }
-        public required string direction { get; init; }
-    }
+    public string? Property { get; init; }
+    public string? Timestamp { get; init; }
+    public required string Direction { get; init; }
 }

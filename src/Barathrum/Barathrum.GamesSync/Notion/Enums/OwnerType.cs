@@ -1,8 +1,7 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum OwnerType
 {
-    internal enum OwnerType
-    {
-        workspace,
-        user
-    }
+    Workspace,
+    User
 }

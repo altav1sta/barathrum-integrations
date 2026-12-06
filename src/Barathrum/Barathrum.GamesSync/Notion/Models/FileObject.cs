@@ -1,12 +1,11 @@
 ﻿using Barathrum.GamesSync.Notion.Enums;
 
-namespace Barathrum.GamesSync.Notion.Models
+namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record FileObject
 {
-    internal class FileObject
-    {
-        public required FileObjectType type { get; init; }
-        public NotionFile? file { get; init; }
-        public ExternalFile? external { get; init; }
-        public string? emoji { get; init; }
-    }
+    public required FileObjectType Type { get; init; }
+    public NotionFile? File { get; init; }
+    public ExternalFile? External { get; init; }
+    public string? Emoji { get; init; }
 }

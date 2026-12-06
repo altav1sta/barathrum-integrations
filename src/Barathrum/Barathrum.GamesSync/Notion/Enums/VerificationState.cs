@@ -1,8 +1,7 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum VerificationState
 {
-    internal enum VerificationState
-    {
-        verified,
-        unverified
-    }
+    Verified,
+    Unverified
 }

@@ -1,7 +1,6 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Number
 {
-    internal class Number
-    {
-        public required string format { get; init; }
-    }
+    public required string Format { get; init; }
 }

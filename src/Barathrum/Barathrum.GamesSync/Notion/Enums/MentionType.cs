@@ -1,12 +1,11 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum MentionType
 {
-    internal enum MentionType
-    {
-        database,
-        date,
-        link_preview,
-        page,
-        template_mention,
-        user
-    }
+    Database,
+    Date,
+    LinkPreview,
+    Page,
+    TemplateMention,
+    User
 }

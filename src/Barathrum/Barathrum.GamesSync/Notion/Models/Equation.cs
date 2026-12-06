@@ -1,7 +1,6 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Equation
 {
-    internal class Equation
-    {
-        public required string Expression { get; init; }
-    }
+    public required string Expression { get; init; }
 }

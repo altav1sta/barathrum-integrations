@@ -1,13 +1,12 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record ObjectList<T>
 {
-    internal class ObjectList<T>
-    {
-        public string? @object { get; init; }
-        public T[]? results { get; init; }
-        public string? next_cursor { get; init; }
-        public bool? has_more { get; init; }
-        public string? type { get; init; }
-        public object? page_or_database { get; init; }
-        public object? block { get; init; }
-    }
+    public string? Object { get; init; }
+    public T[]? Results { get; init; }
+    public string? NextCursor { get; init; }
+    public bool? HasMore { get; init; }
+    public string? Type { get; init; }
+    public object? PageOrDatabase { get; init; }
+    public object? Block { get; init; }
 }

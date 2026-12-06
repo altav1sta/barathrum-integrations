@@ -1,8 +1,7 @@
-﻿namespace Barathrum.GamesSync.Notion.Models.Blocks
+﻿namespace Barathrum.GamesSync.Notion.Models.Blocks;
+
+internal sealed record ImageBlock
 {
-    internal class ImageBlock
-    {
-        public string? type { get; init; }
-        public FileObject? image { get; init; }
-    }
+    public string? Type { get; init; }
+    public FileObject? Image { get; init; }
 }

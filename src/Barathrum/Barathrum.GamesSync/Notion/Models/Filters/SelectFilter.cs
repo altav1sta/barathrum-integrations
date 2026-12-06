@@ -1,10 +1,13 @@
-﻿namespace Barathrum.GamesSync.Notion.Models.Filters
+﻿using System.Text.Json.Serialization;
+
+namespace Barathrum.GamesSync.Notion.Models.Filters;
+
+internal sealed record SelectFilter
 {
-    internal class SelectFilter
-    {
-        public string? equals { get; init; }
-        public string? does_not_equal { get; init; }
-        public bool? is_empty { get; init; }
-        public bool? is_not_empty { get; init; }
-    }
+    [JsonPropertyName("equals")]
+    public string? EqualTo { get; init; }
+
+    public string? DoesNotEqual { get; init; }
+    public bool? IsEmpty { get; init; }
+    public bool? IsNotEmpty { get; init; }
 }

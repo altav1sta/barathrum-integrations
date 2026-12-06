@@ -1,11 +1,10 @@
 ﻿using Barathrum.GamesSync.Notion.Enums;
 
-namespace Barathrum.GamesSync.Notion.Models
+namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Verification
 {
-    internal class Verification
-    {
-        public required VerificationState state { get; init; }
-        public User? verified_by { get; init; }
-        public Date? date { get; init; }
-    }
+    public required VerificationState State { get; init; }
+    public User? VerifiedBy { get; init; }
+    public Date? Date { get; init; }
 }

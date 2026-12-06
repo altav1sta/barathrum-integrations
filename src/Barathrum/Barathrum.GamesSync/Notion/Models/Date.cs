@@ -1,9 +1,8 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Date
 {
-    internal class Date
-    {
-        public DateTime start { get; init; }
-        public DateTime? end { get; init; }
-        public string? time_zone { get; init; }
-    }
+    public DateTime Start { get; init; }
+    public DateTime? End { get; init; }
+    public string? TimeZone { get; init; }
 }

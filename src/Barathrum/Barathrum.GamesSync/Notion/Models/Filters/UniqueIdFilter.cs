@@ -1,12 +1,16 @@
-﻿namespace Barathrum.GamesSync.Notion.Models.Filters
+﻿using System.Text.Json.Serialization;
+
+namespace Barathrum.GamesSync.Notion.Models.Filters;
+
+internal sealed record UniqueIdFilter
 {
-    internal class UniqueIdFilter
-    {
-        public int? does_not_equal { get; init; }
-        public int? equals { get; init; }
-        public int? greater_than { get; init; }
-        public int? greater_than_or_equal_to { get; init; }
-        public int? less_than { get; init; }
-        public int? less_than_or_equal_to { get; init; }
-    }
+    public int? DoesNotEqual { get; init; }
+
+    [JsonPropertyName("equals")]
+    public int? EqualTo { get; init; }
+
+    public int? GreaterThan { get; init; }
+    public int? GreaterThanOrEqualTo { get; init; }
+    public int? LessThan { get; init; }
+    public int? LessThanOrEqualTo { get; init; }
 }

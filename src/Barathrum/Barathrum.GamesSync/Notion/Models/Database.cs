@@ -1,39 +1,38 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Database
 {
-    internal class Database
-    {
-        public required string @object { get; init; }
+    public required string Object { get; init; }
 
-        public required Guid id { get; init; }
+    public required Guid Id { get; init; }
 
-        public DateTime? created_time { get; init; }
+    public DateTime? CreatedTime { get; init; }
 
-        public User? created_by { get; init; }
+    public User? CreatedBy { get; init; }
 
-        public DateTime? last_edited_time { get; init; }
+    public DateTime? LastEditedTime { get; init; }
 
-        public User? last_edited_by { get; init; }
+    public User? LastEditedBy { get; init; }
 
-        public RichTextObject[]? title { get; init; }
+    public RichTextObject[]? Title { get; init; }
 
-        public RichTextObject[]? description { get; init; }
+    public RichTextObject[]? Description { get; init; }
 
-        public FileObject? icon { get; init; }
+    public FileObject? Icon { get; init; }
 
-        public FileObject? cover { get; init; }
+    public FileObject? Cover { get; init; }
 
-        public required Dictionary<string, DatabaseProperty> properties { get; init; }
+    public required Dictionary<string, DatabaseProperty> Properties { get; init; }
 
-        public ParentObject? parent { get; init; }
+    public ParentObject? Parent { get; init; }
 
-        public string? url { get; init; }
+    public string? Url { get; init; }
 
-        public bool? archived { get; init; }
+    public bool? Archived { get; init; }
 
-        public bool? in_trash { get; init; }
+    public bool? InTrash { get; init; }
 
-        public bool? is_inline { get; init; }
+    public bool? IsInline { get; init; }
 
-        public string? public_url { get; init; }
-    }
+    public string? PublicUrl { get; init; }
 }

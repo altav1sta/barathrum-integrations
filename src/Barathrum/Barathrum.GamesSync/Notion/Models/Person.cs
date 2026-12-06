@@ -1,7 +1,6 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Person
 {
-    internal class Person
-    {
-        public string? email { get; init; }
-    }
+    public string? Email { get; init; }
 }

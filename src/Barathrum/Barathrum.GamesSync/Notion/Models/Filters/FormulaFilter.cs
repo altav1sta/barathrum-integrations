@@ -1,10 +1,9 @@
-﻿namespace Barathrum.GamesSync.Notion.Models.Filters
+﻿namespace Barathrum.GamesSync.Notion.Models.Filters;
+
+internal sealed record FormulaFilter
 {
-    internal class FormulaFilter
-    {
-        public CheckboxFilter? checkbox { get; init; }
-        public DateFilter? date { get; init; }
-        public NumberFilter? number { get; init; }
-        public RichTextFilter? @string { get; init; }
-    }
+    public CheckboxFilter? Checkbox { get; init; }
+    public DateFilter? Date { get; init; }
+    public NumberFilter? Number { get; init; }
+    public RichTextFilter? String { get; init; }
 }

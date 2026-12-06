@@ -1,8 +1,7 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record UniqueId
 {
-    internal class UniqueId
-    {
-        public required int number { get; init; }
-        public string? prefix { get; init; }
-    }
+    public required int Number { get; init; }
+    public string? Prefix { get; init; }
 }

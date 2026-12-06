@@ -1,9 +1,8 @@
 ﻿using Barathrum.GamesSync.Notion.Enums;
 
-namespace Barathrum.GamesSync.Notion.Models
+namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record Mention
 {
-    internal class Mention
-    {
-        public required MentionType Type { get; init; }
-    }
+    public required MentionType Type { get; init; }
 }

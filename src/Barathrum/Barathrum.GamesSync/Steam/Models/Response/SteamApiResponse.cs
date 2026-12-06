@@ -1,7 +1,6 @@
-﻿namespace Barathrum.GamesSync.Steam.Models.Response
+﻿namespace Barathrum.GamesSync.Steam.Models.Response;
+
+internal sealed record SteamApiResponse<T>
 {
-    internal class SteamApiResponse<T>
-    {
-        public required T Response { get; init; }
-    }
+    public required T Response { get; init; }
 }

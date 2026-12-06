@@ -1,10 +1,9 @@
-﻿namespace Barathrum.GamesSync.Notion.Enums
+﻿namespace Barathrum.GamesSync.Notion.Enums;
+
+internal enum FormulaObjectType
 {
-    internal enum FormulaObjectType
-    {
-        boolean,
-        date,
-        number,
-        @string
-    }
+    Boolean,
+    Date,
+    Number,
+    String
 }

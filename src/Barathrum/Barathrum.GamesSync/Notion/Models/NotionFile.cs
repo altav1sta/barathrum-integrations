@@ -1,8 +1,7 @@
-﻿namespace Barathrum.GamesSync.Notion.Models
+﻿namespace Barathrum.GamesSync.Notion.Models;
+
+internal sealed record NotionFile
 {
-    internal class NotionFile
-    {
-        public required string url { get; init; }
-        public required DateTime expiry_time { get; init; }
-    }
+    public required string Url { get; init; }
+    public required DateTime ExpiryTime { get; init; }
 }
